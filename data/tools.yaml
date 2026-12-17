@@ -1,0 +1,338 @@
+# The source of truth for the README and the searchable directory.
+# Keep claims tied to the linked project, product documentation, or paper.
+tools:
+  - id: kicad-mcp-server-mixelpixx
+    name: KiCAD-MCP-Server
+    url: https://github.com/mixelpixx/KiCAD-MCP-Server
+    category: mcp-servers
+    hosting: local-first
+    engine: llm-mcp
+    ecad: [KiCad 9, KiCad 10]
+    edit_safety: direct-write
+    stages: [library, schematic, placement, routing, drc-erc, sourcing, fab-export]
+    license: MIT
+    summary: MCP server covering schematic edits, placement, routing, DRC/ERC, library creation, JLCPCB lookup, Freerouting, and manufacturing exports.
+    caveat: Write access is available from the start. Use a project copy or a disposable branch until you trust the workflow.
+    verified: "2026-12-17"
+
+  - id: kicad-mcp-server-seeed
+    name: Seeed KiCad MCP Server
+    url: https://github.com/Seeed-Studio/kicad-mcp-server
+    category: mcp-servers
+    hosting: local-first
+    engine: llm-mcp
+    ecad: [KiCad 8, KiCad 9, KiCad 10]
+    edit_safety: direct-write
+    stages: [schematic, netlist, layout, drc-erc, si-pi, library, codegen, fab-export]
+    license: MIT
+    summary: Analysis-focused MCP server with pin-level netlist tracing, headless ERC/DRC, PCB inspection, PartReel lookup, and hardware-test code generation.
+    caveat: Schematic editing is experimental and writes files directly. Upstream recommends the server mainly for analysis, validation, and code generation.
+    verified: "2026-12-17"
+
+  - id: kicad-mcp-pro
+    name: KiCad MCP Pro
+    url: https://github.com/oaslananka/kicad-mcp-pro
+    category: mcp-servers
+    hosting: hybrid-self-host
+    engine: deterministic-hybrid
+    ecad: [KiCad 10]
+    edit_safety: human-gated
+    stages: [schematic, layout, drc-erc, si-pi, emc, dfm, simulation, bom, fab-export]
+    license: AGPL-3.0-only
+    summary: MCP server with a read-only default profile, controlled build edits, ERC/DRC, DFM, BOM analysis, and human-gated manufacturing handoff.
+    caveat: SI/PI, EMC, and thermal checks are documented as first-order estimates, not field-solver results or manufacturing sign-off.
+    verified: "2026-12-17"
+
+  - id: kicad-mcp-lamaalrajih
+    name: kicad-mcp
+    url: https://github.com/lamaalrajih/kicad-mcp
+    category: mcp-servers
+    hosting: local-first
+    engine: llm-mcp
+    ecad: [KiCad 9]
+    edit_safety: read-only
+    stages: [schematic, netlist, layout, drc-erc, bom, review]
+    license: MIT
+    summary: Python MCP server for project discovery, schematic and PCB analysis, netlist extraction, BOM export, DRC history, visualization, and circuit-pattern recognition.
+    caveat: The documentation targets KiCad 9+ and centers on inspection and analysis rather than design editing.
+    verified: "2026-12-17"
+
+  - id: kicad-mcp-python
+    name: kicad-mcp-python
+    url: https://github.com/Finerestaurant/kicad-mcp-python
+    category: mcp-servers
+    hosting: local-first
+    engine: llm-mcp
+    ecad: [KiCad]
+    edit_safety: direct-write
+    stages: [layout, placement, routing, review]
+    license: Not stated
+    summary: Early IPC-based MCP server for creating and changing PCB objects, with before-and-after board screenshots for action verification.
+    caveat: Schematic support is listed as future work. Setup requires building the kicad-python submodule and running KiCad's IPC server.
+    verified: "2026-12-17"
+
+  - id: kicad-happy
+    name: kicad-happy
+    url: https://github.com/aklofas/kicad-happy
+    category: agent-skills
+    hosting: local-first
+    engine: deterministic-hybrid
+    ecad: [KiCad 5–10]
+    edit_safety: read-only
+    stages: [datasheet, schematic, layout, review, emc, dfm, simulation, bom, sourcing, fab-export]
+    license: MIT
+    summary: Eleven agent skills and standalone analyzers for schematic, PCB, and Gerber review, datasheets, SPICE, EMC, sourcing, and fabrication-release checks.
+    caveat: The project distinguishes regression coverage from correctness. Review findings still need datasheet and design-intent checks.
+    verified: "2026-12-17"
+
+  - id: kistack
+    name: KiStack
+    url: https://github.com/BackplaneWorks/kistack
+    category: agent-skills
+    hosting: local-first
+    engine: deterministic-hybrid
+    ecad: [KiCad]
+    edit_safety: direct-write
+    stages: [library, schematic, placement, routing, drc-erc, dfm, bom, fab-export, fab-docs]
+    license: MIT + logo restriction
+    summary: KiCad skills for schematic editing, symbol and footprint work, placement, routing, BOM decisions, ERC/DRC, fabrication exports, and Gerber review.
+    caveat: The skills edit live projects through KiCad IPC and kicad-cli. No tested KiCad version matrix is stated; check each skill against your setup.
+    verified: "2026-12-17"
+
+  - id: atopile
+    name: atopile
+    url: https://github.com/atopile/atopile
+    category: code-first-eda
+    hosting: local-first
+    engine: code-first
+    ecad: [KiCad, Standalone]
+    edit_safety: human-gated
+    stages: [architecture, schematic, library, bom, constraints, layout]
+    license: MIT
+    summary: Hardware-as-code language and compiler with reusable modules, electrical constraints, parametric component selection, validation, and KiCad layout integration.
+    caveat: This is a code-first toolchain. An AI coding assistant is optional, not a requirement for using it.
+    verified: "2026-12-17"
+
+  - id: tscircuit
+    name: tscircuit
+    url: https://github.com/tscircuit/tscircuit
+    category: code-first-eda
+    hosting: local-first
+    engine: code-first
+    ecad: [Standalone, KiCad]
+    edit_safety: human-gated
+    stages: [schematic, layout, routing, library, fab-export]
+    license: MIT
+    summary: TypeScript and React framework for version-controlled circuits, with schematic and PCB previews, 3D views, a registry, autorouting, and manufacturing exports.
+    caveat: Autorouting and automatic placement remain under development; explicit component placement is still common.
+    verified: "2026-12-17"
+
+  - id: jitx
+    name: JITX
+    url: https://www.jitx.com/
+    category: code-first-eda
+    hosting: hybrid-self-host
+    engine: code-first
+    ecad: [Standalone, Altium, KiCad]
+    edit_safety: human-gated
+    stages: [architecture, schematic, layout, routing, si-pi, dfm]
+    license: Proprietary
+    summary: Local Python design platform where an approved coding assistant edits inspectable design code and JITX generates schematics, geometry, routing, and HFSS validation loops.
+    caveat: Aimed at code-first and high-frequency workflows. HFSS validation requires a suitable Ansys setup and licenses.
+    verified: "2026-12-17"
+
+  - id: quilter
+    name: Quilter
+    url: https://www.quilter.ai/
+    category: layout-routing
+    hosting: hybrid-self-host
+    engine: physics-rl
+    ecad: [Altium, KiCad, OrCAD/Allegro, Xpedition]
+    edit_safety: autonomous
+    stages: [placement, routing, si-pi, review]
+    license: Proprietary
+    summary: Physics-driven layout service that generates placement and routing candidates from an existing ECAD project, with cloud and self-hosted deployment options.
+    caveat: It does not generate schematics. Length matching and blind/buried vias are listed as in development, and RF nets should be pre-routed.
+    verified: "2026-12-17"
+
+  - id: deeppcb
+    name: DeepPCB
+    url: https://deeppcb.com/
+    category: layout-routing
+    hosting: hybrid-self-host
+    engine: physics-rl
+    ecad: [Altium, KiCad, EasyEDA, Zuken, Specctra DSN]
+    edit_safety: autonomous
+    stages: [routing, drc-erc, review]
+    license: Proprietary
+    summary: Reinforcement-learning router for placed boards, with a natural-language setup checker and plugins, file upload, MCP, and enterprise deployment options.
+    caveat: It starts from a placed board. Route critical nets first and inspect the returned design before release.
+    verified: "2026-12-17"
+
+  - id: allegro-x-ai
+    name: Cadence Allegro X AI
+    url: https://www.cadence.com/en_US/home/tools/pcb-design-and-analysis/allegro-x-ai.html
+    category: layout-routing
+    hosting: cloud
+    engine: physics-rl
+    ecad: [OrCAD/Allegro]
+    edit_safety: human-gated
+    stages: [placement, routing, si-pi, dfm]
+    license: Proprietary
+    summary: Generative layout technology inside Allegro X for component placement, power and ground pours, critical-net routing, and design-space exploration.
+    caveat: Relevant to teams already using Cadence Allegro X; it is not a standalone or KiCad routing tool.
+    verified: "2026-12-17"
+
+  - id: circuit-mind
+    name: Circuit Mind
+    url: https://www.circuitmind.io/platform
+    category: schematic-verification
+    hosting: hybrid-self-host
+    engine: deterministic-hybrid
+    ecad: [Altium, OrCAD/Allegro, Xpedition]
+    edit_safety: human-gated
+    stages: [architecture, datasheet, library, schematic, review, bom, si-pi]
+    license: Proprietary
+    summary: ACE generates schematics, BOMs, and engineering analyses; AVE reviews existing schematics against datasheets; ELIXIR creates library entries from datasheets.
+    caveat: The platform focuses on architecture, schematics, libraries, and verification rather than PCB placement and routing.
+    verified: "2026-12-17"
+
+  - id: celus
+    name: CELUS
+    url: https://www.celus.io/
+    category: schematic-verification
+    hosting: cloud
+    engine: deterministic-hybrid
+    ecad: [Altium, KiCad, OrCAD/Allegro, Xpedition, Fusion, EasyEDA]
+    edit_safety: human-gated
+    stages: [architecture, schematic, bom, sourcing]
+    license: Proprietary
+    summary: Requirements-to-reference-schematic platform built around reusable circuit blocks, with sourced BOMs and project handoff to several ECAD tools.
+    caveat: PCB placement, routing, simulation, firmware, and manufacturing outputs remain in your downstream tools.
+    verified: "2026-12-17"
+
+  - id: flux
+    name: Flux
+    url: https://www.flux.ai/p/circuit-board-design-software
+    category: schematic-verification
+    hosting: cloud
+    engine: deterministic-hybrid
+    ecad: [Standalone, KiCad, Altium, OrCAD/Allegro]
+    edit_safety: human-gated
+    stages: [architecture, datasheet, schematic, placement, routing, review, simulation, bom, fab-export]
+    license: Proprietary
+    summary: Browser-based ECAD with an AI engineer for requirements, parts, schematics, layout, routing, simulation, design review, and manufacturing outputs.
+    caveat: Cloud-based. Treat generated designs and review findings as drafts to inspect, not manufacturing sign-off.
+    verified: "2026-12-17"
+
+  - id: protoflow
+    name: ProtoFlow
+    url: https://www.protoflow.ai/protoflow
+    category: schematic-verification
+    hosting: local-first
+    engine: deterministic-hybrid
+    ecad: [Standalone, KiCad, Altium, EAGLE]
+    edit_safety: human-gated
+    stages: [architecture, schematic, placement, routing, drc-erc, simulation, bom, fab-export]
+    license: Proprietary
+    summary: Local-first desktop EDA for AI-assisted drafting, schematic capture, PCB layout, autorouting, SPICE, and manufacturing files, with KiCad import and export.
+    caveat: Generated schematics are first drafts. Engineers still need to review datasheets, DRC/ERC results, and fabrication outputs.
+    verified: "2026-12-17"
+
+  - id: allspice-drcy
+    name: AllSpice DRCY
+    url: https://allspice.io/drcy
+    category: schematic-verification
+    hosting: hybrid-self-host
+    engine: deterministic-hybrid
+    ecad: [Altium, KiCad, OrCAD/Allegro, DxDesigner]
+    edit_safety: read-only
+    stages: [datasheet, schematic, review]
+    license: Proprietary
+    summary: First-pass schematic review agent that checks native design data against component datasheets and links findings to schematic locations and source pages.
+    caveat: Reviews schematics only—no layout, footprint, impedance, or DFM review—and findings can require triage.
+    verified: "2026-12-17"
+
+  - id: schetch
+    name: SCHetch
+    url: https://arxiv.org/abs/2612.19037
+    category: benchmarks-papers
+    hosting: research
+    engine: benchmark-paper
+    ecad: [KiCad]
+    edit_safety: n/a
+    stages: [schematic, review]
+    license: Research paper
+    summary: Benchmark evaluating vision-language models on reconstructing editable, netlist-verified KiCad schematics from reference images.
+    caveat: Reconstruction from images does not establish that a model can design a new, manufacturable board.
+    verified: "2026-12-17"
+
+  - id: pcbgpt
+    name: pcbGPT
+    url: https://arxiv.org/abs/2606.01188
+    category: benchmarks-papers
+    hosting: research
+    engine: benchmark-paper
+    ecad: [KiCad]
+    edit_safety: n/a
+    stages: [architecture, datasheet, schematic, review]
+    license: Research paper
+    summary: Grounded natural-language schematic synthesis using a Python circuit DSL, component search, datasheet knowledge, deterministic checks, and semantic validation.
+    caveat: The authors position outputs as reviewable first drafts, not replacements for expert review; evaluation covers 20 tasks.
+    verified: "2026-12-17"
+
+  - id: pcbschemagen
+    name: PCBSchemaGen
+    url: https://arxiv.org/abs/2602.00510
+    category: benchmarks-papers
+    hosting: research
+    engine: benchmark-paper
+    ecad: [SKiDL]
+    edit_safety: n/a
+    stages: [architecture, schematic, review]
+    license: Research paper
+    summary: Reward-guided LLM code synthesis for PCB schematics, with structured verification and benchmark suites using real component packages and pin constraints.
+    caveat: Results are benchmark-specific. Structured verification does not replace physical testing or expert design review.
+    verified: "2026-12-17"
+
+  - id: circuitlm
+    name: CircuitLM
+    url: https://arxiv.org/abs/2601.04505
+    category: benchmarks-papers
+    hosting: research
+    engine: benchmark-paper
+    ecad: [CircuitJSON]
+    edit_safety: n/a
+    stages: [architecture, schematic, review]
+    license: Research paper
+    summary: Multi-agent pipeline turning natural-language prompts into CircuitJSON schematics, evaluated with deterministic ERC and a separate LLM judge.
+    caveat: Outputs are CircuitJSON rather than native ECAD. The paper describes public code and data as forthcoming.
+    verified: "2026-12-17"
+
+  - id: pcb-qa
+    name: PCB-QA
+    url: https://arxiv.org/abs/2606.23704
+    category: benchmarks-papers
+    hosting: research
+    engine: benchmark-paper
+    ecad: [KiCad]
+    edit_safety: n/a
+    stages: [schematic, netlist, datasheet, simulation, review]
+    license: Research paper
+    summary: Dataset of 480 manually written PCB question-answer pairs covering connectivity, datasheets, and SPICE behavior across eight open KiCad projects.
+    caveat: Useful for testing interpretation, not as proof of design-generation ability; the binary questions have a class imbalance.
+    verified: "2026-12-17"
+
+  - id: schgen
+    name: SchGen
+    url: https://arxiv.org/abs/2605.30345
+    category: benchmarks-papers
+    hosting: research
+    engine: benchmark-paper
+    ecad: [Standalone]
+    edit_safety: n/a
+    stages: [architecture, schematic, review]
+    license: Research paper
+    summary: PCB schematic generation from natural-language requests using semantic-grounded code representations and structured evaluation.
+    caveat: The work concerns schematic representations, not a validated PCB layout or manufacturing flow.
+    verified: "2026-12-17"

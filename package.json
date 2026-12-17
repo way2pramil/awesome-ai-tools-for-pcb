@@ -1,0 +1,14 @@
+{
+  "name": "awesome-pcb-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A curated directory of AI-assisted tools and research for board-level electronics design.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "python scripts/build.py --write-readme --out dist",
+    "check": "python scripts/build.py --check"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

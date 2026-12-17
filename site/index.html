@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a17">
+  <meta name="description" content="A checked directory of PCB design agents, KiCad MCP servers, layout tools, code-first EDA, and board-level research.">
+  <title>Awesome PCB AI — Tools for board-level design</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#directory">Skip to the directory</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="topbar" aria-label="Repository links">
+        <a class="wordmark" href="./" aria-label="Awesome PCB AI home">
+          <svg class="board-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="25" height="25" rx="2"></rect>
+            <path d="M8 11h7v10h9M8 21v-4M20 8v7h4M11 11V8"></path>
+            <circle cx="8" cy="11" r="1.5"></circle>
+            <circle cx="8" cy="21" r="1.5"></circle>
+            <circle cx="24" cy="21" r="1.5"></circle>
+            <circle cx="24" cy="15" r="1.5"></circle>
+            <circle cx="11" cy="8" r="1.5"></circle>
+          </svg>
+          <span>Awesome PCB AI</span>
+        </a>
+        <div class="nav-actions">
+          <a class="text-link" href="https://github.com/way2pramil/awesome-pcb-ai">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="https://github.com/way2pramil/awesome-pcb-ai/blob/main/CONTRIBUTING.md">Suggest an entry</a>
+        </div>
+      </nav>
+
+      <div class="intro">
+        <div class="intro-copy">
+          <h1>AI tools for real PCB work.</h1>
+          <p>A checked index of KiCad MCP servers, agent skills, design platforms, layout engines, and board-level research—with deployment, ECAD support, and edit safety kept visible.</p>
+        </div>
+        <dl class="index-facts" aria-label="Directory facts">
+          <div><dt id="entry-count">—</dt><dd>checked entries</dd></div>
+          <div><dt>6</dt><dd>workflow areas</dd></div>
+          <div><dt>0</dt><dd>paid placements</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="directory">
+    <section class="filters" aria-labelledby="filters-title">
+      <div class="filter-heading">
+        <div>
+          <h2 id="filters-title">Search by the work, not the hype.</h2>
+          <p>Start with a task, then narrow by tooling and access.</p>
+        </div>
+        <button class="button button-quiet" id="reset-filters" type="button">Reset filters</button>
+      </div>
+
+      <label class="search-field" for="search">
+        <span>Search the directory</span>
+        <input id="search" type="search" placeholder="Try “KiCad 10”, “datasheet”, “return path”, or “local”" autocomplete="off" spellcheck="false">
+      </label>
+
+      <div class="filter-grid">
+        <label>Area<select id="filter-category"><option value="">All areas</option></select></label>
+        <label>Runs<select id="filter-hosting"><option value="">Any deployment</option></select></label>
+        <label>Approach<select id="filter-engine"><option value="">Any approach</option></select></label>
+        <label>ECAD<select id="filter-ecad"><option value="">Any ECAD</option></select></label>
+        <label>Workflow<select id="filter-stage"><option value="">Any stage</option></select></label>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <p id="result-count" role="status" aria-live="polite">Loading the directory…</p>
+      <p>Primary sources only. Inclusion is not endorsement.</p>
+    </div>
+
+    <section id="grid" class="grid" aria-label="Directory entries" aria-busy="true"></section>
+    <noscript><p class="message">JavaScript is needed for filtering. You can also <a href="https://github.com/way2pramil/awesome-pcb-ai">read the full list on GitHub</a>.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Keep the engineer in the loop.</p>
+        <p>Check the exact part, review the diff, re-run native ERC/DRC, and inspect manufacturing outputs before ordering.</p>
+      </div>
+      <div class="footer-meta">
+        <p>Curated by <a href="https://github.com/way2pramil">Pramil</a>.</p>
+        <p>Content under <a href="https://github.com/way2pramil/awesome-pcb-ai/blob/main/LICENSE">CC BY 4.0</a>.</p>
+        <p id="last-verified"></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
