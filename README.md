@@ -1,4 +1,4 @@
-# Awesome PCB AI
+# Awesome AI Tools for PCB
 
 A working index of AI-assisted tools and research for board-level electronics design.
 

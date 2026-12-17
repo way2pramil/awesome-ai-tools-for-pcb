@@ -53,5 +53,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, host, () => {
-  console.log(`Awesome PCB AI is available at http://${host}:${port}/`);
+  console.log(`Awesome AI Tools for PCB is available at http://${host}:${port}/`);
 });

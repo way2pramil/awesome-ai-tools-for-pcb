@@ -213,7 +213,7 @@ def render_readme(tools: list[dict[str, Any]]) -> str:
     last_checked = max(str(t["verified"]) for t in tools)
 
     lines = [
-        "# Awesome PCB AI",
+        "# Awesome AI Tools for PCB",
         "",
         "A working index of AI-assisted tools and research for board-level electronics design.",
         "",
